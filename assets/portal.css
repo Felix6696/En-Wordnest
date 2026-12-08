@@ -1,0 +1,227 @@
+/* App shell: airy cream paper, a compact bottom bar and one central capture action. */
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}body .top{height:64px}body .topinner{justify-content:space-between}body .topright .local{display:none}
+body .bottomNav{position:fixed;z-index:10;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 24px));height:72px;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;gap:2px;align-items:center;padding:6px 12px;border:1px solid var(--ui-line,#e8e3d6);border-radius:26px;background:var(--ui-card,#fffef9f5);box-shadow:0 6px 28px #5d55351a;backdrop-filter:blur(16px)}
+body .bottomNav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:7px 0;font-size:10px;color:var(--ui-muted,#8c897b);min-height:48px}body .bottomNav button .icon{width:22px;height:22px;stroke-width:1.45}body .bottomNav button.active{color:var(--ui-text-gold,#85703b)}body .bottomNav button.active:after{display:none}body .bottomNav button.active .icon{stroke-width:1.9}body .bottomNav .navAdd{width:53px;height:53px;min-height:53px;justify-self:center;align-self:start;margin-top:-23px;border:5px solid var(--ui-line,#faf9f5);border-radius:50%;background:var(--ui-strong-gold,#dfc16e);color:var(--ui-muted,#fffefa);box-shadow:0 5px 13px #b89a5440}body .bottomNav .navAdd .icon{width:24px;height:24px}
+body #toast{bottom:110px}.portalView .hero,.portalView aside{display:none}.portalView .workspace{display:block;max-width:920px;margin:26px auto 0}.portalView #study{border:0;background:none;overflow:visible}.portalWelcome{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 4px 24px}.portalWelcome h1{font:600 43px/1.2 "Cijian Song",Georgia;letter-spacing:-1.6px;margin:9px 0}.portalWelcome p,.profileIntro p{font-size:13px;color:var(--ui-muted,#7e7d6a);margin:5px 0}.dateStamp{display:grid;text-align:center;border-left:1px solid var(--ui-line,#e2ddcd);padding-left:22px;color:var(--ui-muted,#82785c);flex:none}.dateStamp b{font:36px "Cijian Song",Georgia}.dateStamp small{font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.newspaper{border:1px solid var(--ui-line,#e5dbc0);background:var(--ui-wash-gold,#f8efd5);border-radius:15px;overflow:hidden}.paperMast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--ui-line,#ded2ac)}.paperMast>span{font:600 16px "Cijian Song",Georgia;letter-spacing:1.3px}.paperMast small{font-size:10px;color:var(--ui-text-gold,#8c7d55)}.paperBody{padding:24px}.paperBody h2{font:600 30px "Cijian Song",Georgia!important;margin:9px 0!important;letter-spacing:-.4px!important}.paperBody p{font:18px/1.65 "Cijian Song",Georgia;max-width:650px;color:var(--ui-text-gold,#746b50)}.paperBottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.paperBottom>span{color:var(--ui-text-gold,#8f8361);font-size:11px}.paperBottom .soft{background:var(--ui-card,#fffaf0);border-color:var(--ui-line,#dfd1a5)}.sectionHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.sectionHeading h2{font-size:20px!important;margin:3px 0 0!important}.sectionHeading>button{color:var(--ui-text-gold,#8a7b51);font-size:12px}.planSection,.analysisSection,.profileMenu{margin-top:22px;background:var(--ui-card,#fffef9);border:1px solid var(--ui-line,#e7e2d5);border-radius:15px;padding:22px}.planItems{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.planItem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;text-align:left}.planItem>i{display:grid;place-items:center;width:34px;height:34px;background:var(--ui-raised,#f1eddd);color:var(--ui-muted,#8d896d);border-radius:10px}.planItem>span{min-width:100px;font-size:13px}.planItem small{display:block;font:11px "Cijian Song",Georgia;color:var(--ui-muted,#999178)}.planItem progress{flex:1;width:0;min-width:20px;appearance:none;height:5px;border:0;border-radius:6px;overflow:hidden;background:var(--ui-raised,#efede4)}.planItem progress::-webkit-progress-bar{background:var(--ui-raised,#efede4)}.planItem progress::-webkit-progress-value{background:var(--ui-strong-sage,#b3ba8e)}.planItem>b{color:var(--ui-text-sage,#8e9a6d)}.analysisSection .dayOverview{margin:0 0 14px;padding:16px 8px;gap:16px;background:var(--ui-card,#faf9f0)}.analysisSection .dayCards{margin:0}.continueStudy{display:flex;align-items:center;gap:9px;width:100%;padding:16px 20px;margin-top:18px;background:var(--ui-raised,#edf0e3);border:1px solid var(--ui-line,#e1e4d6);border-radius:12px;color:var(--ui-muted,#697252);text-align:left}.continueStudy span{margin-left:auto;font:italic 13px "Cijian Song",Georgia}.dailyReading [lang=en]{font:20px/1.85 "Cijian Song",Georgia;color:var(--ui-ink,#504e3e)}.dailyReading details{color:var(--ui-muted,#7d7b6a);font-size:14px;line-height:1.8}.readingWord{display:flex;width:100%;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ui-line,#e6e2d5);text-align:left}.readingWord b{font:18px "Cijian Song",Georgia;flex:1}.readingWord span{font-size:12px;color:var(--ui-muted,#827f6d)}.profileIntro{display:flex;align-items:center;gap:18px;padding:12px 5px 27px}.profileIntro h1{font:600 29px/1.3 "Cijian Song",Georgia;letter-spacing:0;overflow-wrap:anywhere}.profileIntro>div:last-child{min-width:0}.profileSeal{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ui-wash-gold,#ece9d6);border:1px solid var(--ui-line,#dcd7be);color:var(--ui-muted,#8d8a6e)}.profileSeal .icon{width:29px;height:29px}.profileStats{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0;gap:8px}.profileStats>div{display:grid;place-items:center;text-align:center;gap:6px}.profileStats strong{font:600 28px "Cijian Song",Georgia;color:var(--ui-muted,#5e624c)}.profileStats span{font-size:11px;color:var(--ui-muted,#8c8a77)}.profileMenu>button{display:flex;width:100%;align-items:center;gap:13px;text-align:left;padding:17px 0;border-top:1px solid var(--ui-line,#efebe1);color:var(--ui-muted,#77745c)}.profileMenu>button span{flex:1;color:var(--ui-ink,#555748)}.profileMenu small{display:block;color:var(--ui-muted,#9b9785);font-size:11px;margin-top:4px}.profileMenu>button>.icon:first-child{width:20px;height:20px}.profileMenu>button>.icon:last-child{width:14px;height:14px}
+@media(max-width:710px){body .top{height:56px}.portalView .workspace{margin-top:15px}.portalWelcome{padding:2px 6px 20px}.portalWelcome h1{font-size:32px}.portalWelcome .eyebrow{font-size:8px;letter-spacing:1.8px}.portalWelcome p{font-size:11px}.dateStamp{padding-left:13px}.dateStamp b{font-size:29px}.dateStamp small{font-size:8px}.paperMast{padding:12px 15px;gap:6px}.paperMast>span{font-size:13px;letter-spacing:1px}.paperMast small{font-size:9px}.paperBody{padding:18px 16px}.paperBody .eyebrow{font-size:8px;letter-spacing:1px}.paperBody h2{font-size:25px!important}.paperBody p{font-size:16px}.planSection,.analysisSection,.profileMenu{padding:17px 13px;margin-top:14px}.analysisSection .dayOverview{gap:4px;padding:12px 5px}.analysisSection .legend h2{font-size:13px}.analysisSection .legend button{font-size:10px;gap:3px}.analysisSection .dayCards b{font-size:11px}.profileIntro{gap:12px}.profileIntro h1{font-size:25px}.profileSeal{width:54px;height:54px}.profileStats strong{font-size:25px}.profileStats span{font-size:10px}}
+/* A quiet first page. Hidden app chrome cannot receive keyboard focus. */
+body.welcomeView{padding-bottom:0;background:var(--ui-card,#fbfaf4)}
+body.welcomeView>.top,body.welcomeView>main,body.welcomeView>.bottomNav{display:none}
+#welcome[hidden]{display:none}
+#welcome{min-height:100dvh;background:radial-gradient(ellipse at 50% 24%,var(--ui-wash-gold,#f5edcf) 0,transparent 58%);padding:24px 24px max(22px,env(safe-area-inset-bottom));text-align:center}
+.welcomeInner{max-width:540px;margin:auto}
+.welcomeBrand{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ui-muted,#66644c)}
+.welcomeBrand img{width:30px;height:30px}.welcomeBrand span{font-size:18px;font-weight:600;letter-spacing:3px}.welcomeBrand i{font:italic 14px "Cijian Song",Georgia;letter-spacing:0;margin-left:8px;color:var(--ui-muted,#8a856d)}
+.welcomeArt{position:relative;width:min(100%,390px);height:210px;margin:12px auto 8px}
+.welcomeArt>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #a6945e14)}
+.welcomeWord{position:absolute;background:var(--ui-card,#fffdf5e8);border:1px solid var(--ui-line,#e8dfc7);border-radius:8px;padding:8px 13px;font:italic 17px "Cijian Song",Georgia;color:var(--ui-muted,#77745c);box-shadow:0 6px 12px #8c79490a}
+.welcomeWord small{display:block;font:10px/1.6 "Cijian Song",system-ui;color:var(--ui-text-gold,#a49a7b);margin-top:3px}.wordOne{left:6%;top:18%;transform:rotate(-9deg)}.wordTwo{right:1%;bottom:12%;transform:rotate(7deg)}
+#welcome .eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--ui-text-gold,#9c9069)}
+#welcome h1{font:500 54px/1.06 "Cijian Song",Georgia,'Times New Roman',serif;letter-spacing:-2px;color:var(--ui-ink,#535744);margin:15px 0 12px}
+#welcome h1 span{color:var(--ui-text-gold,#c6a958)}.welcomeChinese{font-size:12px;color:var(--ui-muted,#8b8875);letter-spacing:1px;margin:0}
+.welcomeFeatures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 25px;padding:17px 0;border-top:1px solid var(--ui-line,#e6e1d0);border-bottom:1px solid var(--ui-line,#e6e1d0)}
+.welcomeFeatures>div+div{border-left:1px solid var(--ui-line,#e6e1d0)}.welcomeFeatures b{display:block;font:italic 20px "Cijian Song",Georgia;color:var(--ui-muted,#70765b)}.welcomeFeatures span{display:block;font-size:10px;line-height:1.6;color:var(--ui-muted,#96917c);margin:7px 4px 0}
+#beginWordbook{display:block;width:100%;border:1px solid var(--ui-text-gold,#d5be7f);border-radius:13px;background:var(--ui-wash-gold,#e8d59c);padding:15px;color:var(--ui-ink,#5e573d);box-shadow:0 5px 15px #ae955b16}
+#beginWordbook>span{display:block;font:19px "Cijian Song",Georgia}#beginWordbook i{font-style:normal;margin-left:12px}#beginWordbook small{display:block;font-size:11px;margin-top:6px;color:var(--ui-text-gold,#85784f)}
+#beginWordbook:hover{background:var(--ui-wash-gold,#e2cd8f)}.welcomeImport{display:block;margin:16px auto 0;padding:7px 12px;font:italic 14px "Cijian Song",Georgia;color:var(--ui-muted,#7a7f62);min-height:44px}.welcomeImport span{display:block;font:11px "Cijian Song",system-ui;margin-top:5px;color:var(--ui-muted,#8f8c79)}
+.welcomeFoot{font:italic 13px "Cijian Song",Georgia;color:var(--ui-muted,#a09b85);margin:24px 0 0}.welcomeFoot span{display:block;font:10px "Cijian Song",system-ui;margin-top:6px;color:var(--ui-muted,#aba590)}
+.localKeep{padding:24px;border:1px solid var(--ui-line,#e7dcc0);border-radius:16px;background:linear-gradient(130deg,var(--ui-wash-gold,#f9f0d7),var(--ui-raised,#f9f6e9))}
+.study .localKeep h2{font:500 30px/1.2 "Cijian Song",Georgia;margin:12px 0 7px;letter-spacing:-.6px;color:var(--ui-muted,#626349)}.localKeep>p{font-size:12px;color:var(--ui-muted,#8d8265);margin:0}
+.transferButtons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 16px}.transferButtons button{display:grid;grid-template-columns:32px 1fr;align-items:center;column-gap:9px;text-align:left;padding:17px 14px;border:1px solid var(--ui-line,#dfd6ba);border-radius:12px;background:var(--ui-card,#fffdf4);color:var(--ui-muted,#767656);min-height:86px}
+.transferButtons button:hover{border-color:var(--ui-text-gold,#b8ad7b);background:var(--ui-card,#fffcf0)}.transferButtons .icon{grid-row:1/3;width:25px;height:25px}.transferButtons b{font-size:13px;font-weight:500;line-height:1.8}.transferButtons small{font-size:10px;color:var(--ui-muted,#9a947d);line-height:1.7}.backupStamp{display:block;font-size:10px;color:var(--ui-muted,#9b937a)}.localKeep .localReminder{font-size:11px;line-height:1.8;margin-top:12px;color:var(--ui-text-gold,#8b7b58)}
+.importSummary{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 5px;background:var(--ui-wash-gold,#f6f1df);border-radius:12px;margin:18px 0}.importSummary>div{display:grid;text-align:center;gap:6px}.importSummary b{font:26px "Cijian Song",Georgia;color:var(--ui-muted,#737b59)}.importSummary span{font-size:11px;color:var(--ui-muted,#918b73)}
+.modal .backupBefore{display:flex;align-items:center;gap:8px;line-height:1.6;padding:12px;background:var(--ui-raised,#f4f3e9);border-radius:8px;font-size:12px}.modal .backupBefore input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--ui-strong-sage,#929e72)}.modal .subtle{overflow-wrap:anywhere}
+@media(min-width:900px){#welcome{display:grid;place-items:center;padding-top:36px;padding-bottom:36px}.welcomeInner{max-width:480px;width:100%}.welcomeArt{height:225px;margin-top:18px}#welcome h1{font-size:60px}}
+@media(max-width:710px){.localKeep{padding:20px 16px}.study .localKeep h2{font-size:27px}.transferButtons{gap:9px;margin-top:20px}.transferButtons button{grid-template-columns:1fr;justify-items:start;gap:5px;padding:13px 12px;min-height:112px}.transferButtons .icon{grid-row:auto;margin-bottom:3px}.transferButtons b{font-size:12px}.transferButtons small{font-size:10px}.profileIntro{padding-bottom:20px}}
+@media(max-width:360px){#welcome{padding:20px 18px}.welcomeArt{height:170px;margin:10px auto 8px}#welcome h1{font-size:45px}.welcomeFeatures{margin:23px 0}.welcomeFeatures b{font-size:18px}.welcomeFeatures span{font-size:9px}.welcomeWord{font-size:15px;padding:7px 10px}.localKeep{padding:17px 13px}.study .localKeep h2{font-size:24px}.transferButtons button{padding:12px 9px}.transferButtons small{font-size:9px}}
+
+/* Compact navigation, top-of-page encouragement, and tucked-away personal tools. */
+body .top{height:auto;min-height:78px}body .topinner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;min-height:78px;padding-top:12px;padding-bottom:12px}
+body .headerQuote{text-align:right;justify-self:end;max-width:660px;min-width:0;text-wrap:balance}body .headerQuote p{margin:0}body .headerQuote [lang=en]{font:italic 16px/1.4 "Cijian Song",Georgia,serif;color:var(--ui-muted,#686c54)}body .headerQuote [lang=zh-CN]{font-size:11px;line-height:1.6;color:var(--ui-muted,#96917c);margin-top:4px}body .topright{margin:0}
+body .bottomNav{grid-template-columns:1fr 1fr 82px 1fr 1fr;height:78px}body .bottomNav .navAdd{width:82px;height:85px;min-height:85px;border:0;background:none;box-shadow:none;margin-top:-26px;border-radius:0;gap:3px;justify-content:flex-start;overflow:visible;padding:0;color:var(--ui-text-gold,#85703b)}
+body .bottomNav .navAddCircle{width:64px;height:64px;flex:none;display:grid;place-items:center;background:var(--ui-strong-gold,#dfc16e);border:5px solid var(--ui-line,#faf9f5);border-radius:50%;box-shadow:0 5px 13px #b89a5440;color:var(--ui-muted,#fffefa)}body .bottomNav .navAddCircle .icon{width:30px;height:30px}body .bottomNav .navAddLabel{font-size:10px;line-height:1.5;white-space:nowrap}
+#welcome #beginWordbook,#welcome .welcomeImport{width:min(100%,330px);min-height:60px;margin:22px auto 0;padding:12px 18px;background:var(--ui-strong-sage,#535d48);border:1px solid var(--ui-text-sage,#535d48);border-radius:11px;color:var(--ui-text-gold,#fff9e6);box-shadow:none}
+#welcome #beginWordbook{margin-top:30px}#welcome #beginWordbook>span{font-size:18px}#welcome #beginWordbook small,#welcome .welcomeImport span{font-size:11px;color:var(--ui-text-sage,#d9dccb);margin-top:4px}#welcome .welcomeImport{margin-top:12px;font:16px "Cijian Song",Georgia}#welcome .welcomeImport span{font-family:inherit;line-height:1.6;font-family:"Cijian Song",system-ui}#welcome #beginWordbook:hover,#welcome .welcomeImport:hover{background:var(--ui-strong-sage,#454e3b)}
+#welcome .welcomeFoot{font:italic 13px/1.8 "Cijian Song",Georgia;margin-top:26px}#welcome .welcomeFoot span{display:inline;margin-left:5px;font:11px/1.8 "Cijian Song",system-ui}
+body .sidehead{padding-bottom:12px}body .headingline{flex-wrap:wrap;gap:10px}body .collectionActions{display:flex;align-items:center;gap:6px}body .collectionActions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ui-line,#e1dfd0);border-radius:8px;padding:6px 8px;font-size:11px;background:var(--ui-raised,#f8f7ee);color:var(--ui-muted,#76785d);min-height:34px}body .collectionActions .icon{width:14px;height:14px}body .sidecard{padding-bottom:12px}body #stats{flex-wrap:wrap;margin-top:17px}
+body .profileView .profileMenu{margin-top:0}.modal .localKeep{padding:19px 16px}.modal .localKeep h2{font:26px/1.25 "Cijian Song",Georgia;color:var(--ui-muted,#626349);margin:12px 0 8px}.modal .transferButtons button{grid-template-columns:1fr;gap:5px;justify-items:start}.modal .transferButtons .icon{grid-row:auto;margin-bottom:5px}
+body .totalStats{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;margin:22px 0 28px}.totalStats strong{font-size:27px}.totalStats span{font-size:10px}.posSection{padding-top:19px;border-top:1px solid var(--ui-line,#e9e3d5)}.posSection h3{margin:5px 0 13px;font-size:19px}.posOverview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;padding:16px 10px;background:var(--ui-raised,#f7f4e8);border:1px solid var(--ui-line,#e9e3d2);border-radius:12px}.posOverview .dailyPie{width:100%;height:auto;min-width:0}.posLegend{display:grid;gap:9px}.posLegend>div{display:flex;align-items:center;gap:5px;font-size:11px}.posLegend i{width:8px;height:8px;flex:none;border-radius:50%}.posLegend span{flex:1}.posLegend b{font:13px "Cijian Song",Georgia;color:var(--ui-muted,#657054)}.posLegend small{font-size:10px;color:var(--ui-muted,#8b8676);min-width:37px;text-align:right}.posNote{line-height:1.8;font-size:11px}
+.collectionOrganizer{max-height:min(57dvh,560px);overflow:auto;padding:3px;overscroll-behavior:contain}.organizeList{display:grid;gap:8px}.nestedBooks{margin:8px 0 6px 20px;padding-left:10px;border-left:1px solid var(--ui-line,#dcd8c7)}.collectionOrganizer .organizeUnit{min-width:0}body .collectionOrganizer .organizeBook{touch-action:pan-y;gap:7px;padding:6px}.collectionOrganizer .dragGrip{width:28px;height:44px;flex:none;padding:0;font-size:23px;touch-action:none}.collectionOrganizer .collectionEdit{flex:none;display:grid;place-items:center;width:40px;height:44px;border-radius:8px;color:var(--ui-muted,#7e8668)}.collectionEdit:hover{background:var(--ui-raised,#efefdf)}.collectionOrganizer .organizeOpen{padding:4px 0;min-height:44px}.collectionOrganizer .organizeOpen b{font-size:13px}.collectionOrganizer .organizeOpen small{font-size:10px}.organizerBack{color:var(--ui-muted,#7b8165);font-size:12px;padding:0 0 14px}.collectionOrganizer .organizeBook.dropTarget{box-shadow:inset 0 -3px #8c986a}
+@media(max-width:710px){body .topinner{gap:10px;min-height:94px;padding:12px 14px}body .headerQuote [lang=en]{font-size:13px;line-height:1.4}body .headerQuote [lang=zh-CN]{font-size:10px;line-height:1.5;margin-top:5px}body .top .brand{gap:4px}body .top .brand img{width:26px;height:26px}body .top .brand b{font-size:17px}body .topright .avatar{width:25px;height:25px;font-size:13px}body .sidecard{display:block}body .sidehead{padding-bottom:10px}body .headingline{justify-content:space-between;gap:6px}body .groups{gap:6px}body .collectionActions button{min-height:36px;padding:5px 7px}body #stats{gap:6px;margin-top:12px}.posOverview{grid-template-columns:1fr;padding:12px 16px;gap:9px}.posOverview .dailyPie{max-width:256px;justify-self:center}.posLegend{gap:10px}.posLegend>div{font-size:12px}.posLegend small{font-size:11px}.nestedBooks{margin-left:10px;padding-left:8px}}
+@media(max-width:360px){body .topinner{gap:8px;padding:10px 12px}body .headerQuote [lang=en]{font-size:12px}body .topright{display:none}body .topinner{grid-template-columns:auto minmax(0,1fr)}body .collectionActions button{font-size:10px}.collectionOrganizer .organizeBook .cover{width:21px;height:30px}.collectionOrganizer .collectionEdit{width:32px}.collectionOrganizer .dragGrip{width:24px}.modal .localKeep{padding:15px 12px}}
+/* Airier header, single-row shelf trail, and aligned capture navigation. */
+body .topinner{grid-template-columns:auto minmax(0,1fr);min-height:78px}
+body .headerQuote{text-wrap:initial;max-width:100%}
+body .headerQuote [lang=en],body .headerQuote [lang=zh-CN]{white-space:nowrap}
+body .bottomNav button{height:100%;min-height:0;justify-content:flex-end;padding:0 0 7px;gap:4px}
+body .bottomNav button>span:not(.navAddCircle){font-size:10px;line-height:15px}
+body .bottomNav .navAdd{height:100%;min-height:0;align-self:stretch;margin-top:0;padding:0 0 7px;justify-content:flex-end}
+body .bottomNav .navAddCircle{position:absolute;bottom:26px}
+body .shelfTrail{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+body .shelfTrail>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;flex:0 0 auto;padding:6px 9px;min-height:34px;font-size:12px}
+body .shelfTrail .innerBook{display:block;flex:0 1 96px;min-width:0;width:auto;overflow:hidden;text-overflow:ellipsis;margin:0;text-align:center}
+body .shelfTrail .shelfOverflow{width:30px;padding:5px;flex:none}
+body .shelfTrail .shelfManage{margin-left:auto}
+body .shelfTrail .icon{width:13px;height:13px}
+.profileIntro{position:relative;min-height:144px;isolation:isolate}
+.profileIntro>div:nth-child(2){min-width:0;position:relative;z-index:1}
+.profileSeal{position:relative;background:var(--ui-raised,#f3eddc);border-color:var(--ui-line,#e5dabd);border-radius:20px;transform:rotate(-5deg);color:var(--ui-muted,#929a74)}
+.profileSeal .icon{transform:rotate(5deg);width:30px;height:30px;stroke-width:1.35}
+.profileSeal>i{position:absolute;right:9px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ui-strong-gold,#dabf73)}
+.profileDrawing{width:240px;height:110px;margin-left:auto;flex:none;opacity:.85}
+.collectionOrganizer .shelfFold{display:grid;place-items:center;flex:none;width:30px;height:44px;color:var(--ui-muted,#929b7d);border-radius:8px;padding:5px}
+.shelfFold svg{width:13px;height:13px;fill:currentColor;transition:transform .15s}
+.shelfFold[aria-expanded=true] svg{transform:rotate(90deg)}
+.shelfFold:hover{background:var(--ui-raised,#f0f1e7)}
+.collectionOrganizer .nestedBooks[hidden]{display:none}
+#welcome #beginWordbook,#welcome .welcomeImport{width:min(100%,280px);background:var(--ui-strong-sage,#a6af8e);border-color:var(--ui-text-sage,#a1aa87);color:var(--ui-ink,#283522);min-height:57px;padding:11px 15px}
+#welcome #beginWordbook small,#welcome .welcomeImport span{color:var(--ui-ink,#35432d)}
+#welcome #beginWordbook:hover,#welcome .welcomeImport:hover{background:var(--ui-strong-sage,#9da782)}
+/* Inline custom choices: no mobile OS picker, no square floating menus. */
+.choiceField{position:relative;min-width:0}
+select.nativeChoice{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.choiceButton{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--ui-line,#ded9c8);background:var(--ui-card,#fffcf1);border-radius:10px;font-size:13px;text-align:left;color:var(--ui-muted,#5e634f)}
+.choiceButton>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.choiceArrow{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;flex:none}
+.choiceButton[aria-expanded=true]{border-color:var(--ui-text-sage,#b7c09d);background:var(--ui-raised,#f7f8ef)}
+.choiceButton[aria-expanded=true] .choiceArrow{transform:rotate(225deg);margin-top:5px}
+.choiceMenu{position:fixed;z-index:100;margin:0;padding:5px;border:1px solid var(--ui-line,#dedfcd);border-radius:12px;background:var(--ui-card,#fffef8);box-shadow:0 7px 24px #575d3926;overflow-y:auto;overscroll-behavior:contain;color:var(--ui-ink,#565e48)}
+.choiceMenu>button{display:block;width:100%;position:relative;padding:10px 28px 10px 11px;min-height:40px;font-size:13px;line-height:1.5;border-radius:8px;text-align:left;overflow-wrap:anywhere}
+.choiceMenu>button[hidden]{display:none}
+.choiceMenu>button[aria-selected=true]{color:var(--ui-text-sage,#536b43);background:var(--ui-raised,#edf2e2)}
+.choiceMenu>button[aria-selected=true]:after{content:'✓';position:absolute;right:10px;top:10px}
+.choiceMenu>button.highlight,.choiceMenu>button:hover:not(:disabled){background:var(--ui-raised,#f0f2e7)}
+.joinLine>.choiceField{flex:1}
+.matchPrefs>.choiceField{min-width:122px}
+@media(max-width:710px){
+ body .topinner{min-height:78px;gap:10px}
+ body .headerQuote [lang=en]{font-size:13px}
+ body .headerQuote [lang=zh-CN]{font-size:10px}
+ body .shelfTrail{margin-left:10px;margin-right:10px;gap:4px}
+ body .shelfTrail>button{font-size:10px;padding:6px;gap:3px}
+ body .shelfTrail .innerBook{flex-basis:68px}
+ body .shelfTrail .shelfOverflow{width:26px;padding:4px}
+ .profileIntro{gap:10px;min-height:134px;padding-right:0}
+ .profileIntro h1{font-size:24px}
+ .profileIntro p{font-size:10px;max-width:190px}
+ .profileSeal{width:43px;height:49px;border-radius:14px}
+ .profileSeal .icon{width:25px;height:25px}
+ .profileDrawing{width:105px;height:95px;flex-shrink:1;min-width:60px}
+}
+@media(max-width:360px){
+ body .headerQuote [lang=en]{font-size:12px}
+ body .headerQuote [lang=zh-CN]{font-size:9px}
+ body .shelfTrail{gap:3px;margin-left:8px;margin-right:8px}
+ body .shelfTrail>button{padding:6px 4px}
+ body .shelfTrail>button:first-child .icon,body .shelfTrail .shelfManage .icon{display:none}
+ .profileDrawing{width:73px;min-width:46px}
+ .profileIntro{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.shelfFold svg{transition:none}}
+
+.choiceButton,.choiceMenu>button{-webkit-tap-highlight-color:transparent}
+/* Familiar words and compact collection switching. */
+.masteredMark{display:inline-grid;place-items:center;vertical-align:middle;width:16px;height:16px;margin-right:5px;border:1px solid var(--ui-line,#c7d9b8);border-radius:50%;background:var(--ui-raised,#edf4e5);color:var(--ui-text-sage,#769059)}
+.masteredMark .icon{width:11px;height:11px;stroke-width:2}
+body #groups{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+body #groups>.grp{width:100%;min-width:0;margin:0}
+body #groups>.collectionOverflow{display:grid;place-items:center;width:100%;min-height:34px;border:1px solid var(--ui-line,#e6e2d4);border-radius:8px;color:var(--ui-muted,#8a8e73);background:var(--ui-raised,#f7f6ed)}
+body #groups>.collectionOverflow.selected{background:var(--ui-wash-sage,#e8eedb);border-color:var(--ui-text-sage,#bfcca6);color:var(--ui-text-sage,#677d50)}
+.collectionPicker{display:grid;gap:6px;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+.collectionPick{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--ui-line,#e9e3d3);border-radius:10px;text-align:left;background:var(--ui-card,#fffdf6)}
+.collectionPick>span{display:grid;gap:3px;flex:1;min-width:0}.collectionPick b{font-size:13px;overflow-wrap:anywhere}.collectionPick small{font-size:11px;color:var(--ui-muted,#96937c)}.collectionPick>.icon{width:15px;color:var(--ui-muted,#88946f)}
+.collectionPick.picked{border-color:var(--ui-text-sage,#b8c99e);background:var(--ui-raised,#edf2e4)}.pickChildren{display:grid;gap:6px;margin:0 0 6px 16px;padding-left:9px;border-left:1px solid var(--ui-line,#dedfcc)}
+.masteredIntro{display:flex;align-items:center;gap:12px}.masteredIntro b{font-size:15px}.masteredIntro p{font-size:11px;color:var(--ui-muted,#898c78);margin:4px 0}.masteredEmblem{display:grid;place-items:center;flex:none;width:43px;height:43px;background:var(--ui-raised,#edf2e1);border:1px solid var(--ui-line,#dae4c9);border-radius:14px;color:var(--ui-text-sage,#879969)}
+.masteredSearch{display:flex;align-items:center;gap:8px;border:1px solid var(--ui-line,#e3dfce);border-radius:10px;padding:0 10px;margin:18px 0 10px;color:var(--ui-muted,#8c9476)}.modal .masteredSearch input{border:0;background:transparent;min-width:0;padding:11px 0;outline-offset:0}
+.masteredRow{display:flex;align-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--ui-line,#eee9dc)}.masteredTerm{min-width:0;flex:1}.masteredTerm>b{font:600 22px/1.3 "Cijian Song",Georgia;overflow-wrap:anywhere}.masteredTerm>small{display:block;font:12px/1.5 "Cijian Song",Arial;color:var(--ui-muted,#8b8f7e);margin:3px 0}.masteredMeaning{font-size:12px;color:var(--ui-muted,#636854);margin-top:3px}.masteredSource{padding:5px 0 0;text-align:left;color:var(--ui-muted,#969378);font-size:10px;overflow-wrap:anywhere}.masteredSource .icon{width:10px;height:10px}.masteredRemove{display:grid;place-items:center;width:34px;height:38px;flex:none;color:var(--ui-muted,#a49a80);border-radius:8px}.masteredRemove:hover{background:var(--ui-wash-gold,#f6eee0);color:var(--ui-text-rose,#a37856)}.masteredPager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--ui-muted,#888971)}
+.readingHeadActions{display:flex;align-items:center;gap:8px;flex:none}.readingStart{width:34px;height:34px}.readingAudio{border:1px solid var(--ui-line,#dfe4cf);background:var(--ui-raised,#f3f5e9);border-radius:12px;padding:9px 12px;margin:14px 0}.readingAudio[hidden]{display:none}.readingAudioControls{display:flex;align-items:center;gap:8px}.readingAudioControls button{width:36px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ui-card,#fffdf5);border:1px solid var(--ui-line,#e0e5cf);color:var(--ui-muted,#74845d)}.readingAudioControls #readingToggle{background:var(--ui-wash-sage,#dde7c8);border-color:var(--ui-line,#d0ddba)}.readingPosition{margin-left:auto;font:14px "Cijian Song",Georgia;color:var(--ui-muted,#7a8568)}.readingStatus{display:block;margin-top:5px;color:var(--ui-muted,#949980);font-size:10px}.readingCurrent{background:var(--ui-wash-sage,#eef1d9);box-shadow:0 0 0 2px #eef1d9;border-radius:3px}.dailyReading [lang=en]{overflow-wrap:anywhere}
+@media(max-width:710px){
+ body #groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ body #groups:has(.collectionOverflow){grid-template-columns:repeat(3,minmax(0,1fr)) 25px}
+ body #groups>.grp{padding:7px 4px;gap:4px}.grpText{min-width:0}.grpText b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grpText small{white-space:nowrap;font-size:9px}
+ body #groups>.collectionOverflow{height:100%;width:25px;padding:3px}
+ body #groups>.grp .cover{width:21px;height:29px}.readingHeadActions{gap:5px}.masteredTerm>b{font-size:20px}
+}
+@media(max-width:360px){body #groups>.grp .cover{width:17px;height:25px}body #groups>.grp .grpText b{font-size:10px}body #groups>.grp .grpText small{font-size:8px}.readingHeadActions{flex-direction:column}.masteredRow{gap:5px}}
+/* Contacts-style alphabet index. The rail stays beside the words, never above them. */
+body.indexView:not(.portalView) #study{overflow:visible}
+.indexBrowser{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:4px;position:relative;padding-right:10px;padding-bottom:16px}
+.indexBrowser .idxRows{padding-right:10px;min-width:0}
+.indexRail{display:flex;flex-direction:column;align-self:start;position:sticky;top:16px;height:min(550px,calc(100dvh - 135px));min-height:260px;gap:0;touch-action:none;user-select:none;-webkit-user-select:none;padding:5px 3px;border-radius:20px;background:var(--ui-raised,#f7f7ed);margin-top:15px;z-index:2}
+.indexRail button{flex:1;min-height:0;width:100%;padding:0;border-radius:50%;font:12px/1 "Cijian Song",Georgia;color:var(--ui-muted,#8d9278);border:0;display:grid;place-items:center;touch-action:none}
+.indexRail button.picked{background:var(--ui-wash-sage,#dce7c5);color:var(--ui-ink,#4e6538);font-weight:700}
+.indexRail button:disabled{opacity:.35;color:var(--ui-muted,#a6a693);cursor:default}
+.indexRail button.picked:after{display:none}
+.indexLetterBubble{position:fixed;right:max(62px,calc((100vw - 920px)/2 + 60px));top:45%;background:var(--ui-wash-sage,#e5edcf);color:var(--ui-text-sage,#657c4d);border:1px solid var(--ui-line,#d3ddba);border-radius:16px;width:54px;height:54px;display:grid;place-items:center;font:26px "Cijian Song",Georgia;opacity:0;pointer-events:none;z-index:8;transition:opacity .15s}
+.indexLetterBubble.visible{opacity:1}.indexBrowser .letterHead{scroll-margin-top:18px}
+.exportSelectionHead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px;gap:10px}.exportSelectionHead>b{font-size:13px}.exportSelectionHead button{font-size:11px;color:var(--ui-muted,#7a8460);padding:7px}
+.exportBookList{max-height:29dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ui-line,#e8e4d7);border-radius:11px;padding:5px 10px;background:var(--ui-card,#fffdf6)}
+.modal .exportBook{display:flex;align-items:center;gap:10px;padding:10px 0;margin:0;font-weight:400;border-bottom:1px solid var(--ui-line,#eee9dc);cursor:pointer}.exportBook:last-child{border-bottom:0}.exportBook input,.exportShelfLabel input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--ui-strong-sage,#90a16b)}.exportBook .cover{width:24px;height:31px}.exportBook>span{display:grid;gap:2px;min-width:0}.exportBook b{font-size:13px;overflow-wrap:anywhere}.exportBook small{font-size:10px;color:var(--ui-muted,#98977f)}
+.exportShelf>div{padding-left:19px;border-left:1px solid var(--ui-line,#dedfcf);margin-left:7px}.modal .exportShelfLabel{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 0;cursor:pointer}.exportShelfLabel small{margin-left:auto;font-size:10px;font-weight:400;color:var(--ui-muted,#96997d)}.exportShelfLabel b{min-width:0;overflow-wrap:anywhere}
+.exportFormats{border:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:17px 0}.exportFormats legend{font-size:12px;font-weight:600;margin-bottom:8px}.modal .exportFormats label{margin:0;display:flex;align-items:center;gap:6px;padding:10px 8px;border:1px solid var(--ui-line,#e2e1d3);border-radius:10px;cursor:pointer;min-width:0;background:var(--ui-card,#faf9f0)}.exportFormats label:has(input:checked){background:var(--ui-raised,#edf3df);border-color:var(--ui-text-sage,#b7c99b)}.exportFormats input{width:14px;height:14px;accent-color:var(--ui-strong-sage,#829860);margin:0;flex:none}.exportFormats span{display:grid;min-width:0;gap:2px}.exportFormats b{font-size:12px}.exportFormats small{font:10px "Cijian Song",Georgia;color:var(--ui-muted,#8a9179)}
+.exportSample{border:1px dashed var(--ui-line,#dedcca);background:var(--ui-card,#faf9f0);border-radius:10px;padding:13px 15px;display:grid;gap:3px;color:var(--ui-muted,#70765b)}.exportSample .eyebrow{font-size:8px;margin-bottom:4px}.exportSample strong{font:600 19px "Cijian Song",Georgia;color:var(--ui-ink,#484d3c)}.exportSample>span:not(.eyebrow){font-size:11px}.exportStatus{font-size:12px;color:var(--ui-muted,#85956c);min-height:19px;overflow-wrap:anywhere}.exportStatus.error{color:var(--ui-text-rose,#a46b55)}#exportCount{font-size:11px;color:var(--ui-muted,#8b8b74);margin-right:auto}
+@media(max-width:710px){.indexBrowser{grid-template-columns:minmax(0,1fr) 25px;gap:0;padding-right:6px}.indexBrowser .idxRows{padding-left:13px;padding-right:7px}.indexRail{padding:4px 2px;height:min(510px,calc(100dvh - 138px));top:12px}.indexRail button{font-size:10px}.indexLetterBubble{right:49px}.indexBrowser .word{font-size:20px}.indexBrowser .idxRows .row{column-gap:5px}}
+@media(max-width:360px){.modal .exportFormats label{padding:9px 5px;gap:4px}.exportFormats b{font-size:11px}.indexBrowser .word{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.indexLetterBubble{transition:none}}
+.indexRail{min-height:0}
+.modal .exportFormats input{width:14px;max-width:14px;padding:0}
+@media(max-width:360px){.modal .exportFormats label{flex-direction:column;text-align:center;justify-content:center;padding:8px 3px;gap:4px}}
+.modal:has(.exportBookList) .actionbar{position:sticky;bottom:-24px;background:var(--ui-card,#fffefa);padding:12px 0;margin-top:8px;z-index:2;border-top:1px solid var(--ui-line,#eeeadc)}
+.exportBookList{max-height:26dvh}
+.modal:has(.exportBookList) .actionbar{bottom:0;padding:10px 0}
+.indexMeta{display:flex;justify-content:flex-end;min-height:18px}
+.indexMeta span{float:none}
+.exportSampleLine{display:flex;align-items:baseline;gap:calc(16px + 2em);flex-wrap:wrap;font-size:11px}
+.exportSample .exportSampleIpa{font:11px/1.5 "Cijian Song",Arial,sans-serif;color:var(--ui-muted,#858975)}
+@media(max-width:710px){
+ .indexBrowser{display:block;padding-right:15px}
+ .indexBrowser .indexRail{position:fixed;right:max(2px,env(safe-area-inset-right));width:25px;margin-top:0;box-sizing:border-box;z-index:8}
+ .indexLetterBubble{right:36px}
+}
+
+/* Backup, restore and clear remain three equal actions, even on a narrow phone. */
+.modal .transferButtons{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.modal .transferButtons button{min-width:0;padding:16px 10px}
+.modal .transferButtons b,.modal .transferButtons small{overflow-wrap:anywhere}
+.softTheme .transferButtons .clearDataEntry{color:var(--ui-text-rose,#a07e6a);background:var(--ui-card,#fcf8f0);border-color:var(--ui-line,#e9ddd0)}
+.clearDataWarning{color:var(--ui-muted,#75806b);line-height:1.8}
+.clearDataWarning h3{font:28px "Cijian Song",Georgia,serif;color:var(--ui-muted,#637451);margin:14px 0}
+.clearDataWarning>p{font-size:13px}
+.clearDataSeal{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ui-raised,#f3e9dc);color:var(--ui-text-rose,#a17e63)}
+.clearDataSeal .icon{width:23px;height:23px}
+.clearDataActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.clearDataActions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px}
+.clearDataConfirm{background:var(--ui-wash-rose,#f2e2d7);color:var(--ui-text-rose,#94634e);border:1px solid var(--ui-line,#e3cbbb)}
+#clearDataStatus{font-size:12px;color:var(--ui-text-rose,#8c684e);min-height:0}
+@media(max-width:710px){.modal .transferButtons{gap:6px}.modal .transferButtons button{padding:12px 7px;min-height:110px;align-content:start}.modal .transferButtons b{font-size:11px;line-height:1.6}.modal .transferButtons small{font-size:9px}.modal .transferButtons .icon{width:21px;height:21px}.clearDataActions{gap:8px}.clearDataActions button{font-size:12px}}
+
+/* The player is a dialog-level sticky footer, independent of article length. */
+dialog:has(.readingAudio)>.modal{padding-bottom:30px}
+dialog>.readingAudio{position:sticky;bottom:12px;z-index:8;width:min(380px,calc(100% - 32px));margin:0 auto 12px;box-shadow:0 5px 24px #24342026;background:var(--ui-raised,#f3f5e9);border-radius:18px;padding:9px 13px}
+.readingAudioControls{justify-content:center}.readingAudioControls button{width:40px;height:36px}
+#readingProgress{display:block;width:68%;height:5px;appearance:none;border:0;border-radius:8px;overflow:hidden;margin:4px auto 10px;background:var(--ui-line,#dfe4cf);accent-color:var(--ui-olive,#829367)}
+#readingProgress::-webkit-progress-bar{background:var(--ui-line,#dfe4cf);border-radius:8px}
+#readingProgress::-webkit-progress-value{background:var(--ui-olive,#829367);border-radius:8px}
+#readingProgress::-moz-progress-bar{background:var(--ui-olive,#829367);border-radius:8px}
+.readingAudioTranslation{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+#readingRestart,#readingTranslate{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:10px;color:var(--ui-muted,#74845d)}
+#readingRestart .icon,#readingTranslate .icon{width:19px;height:19px}
+#readingTranslate[aria-pressed=false]{background:transparent}
+@media(hover:hover) and (pointer:fine){#readingRestart:hover{background:var(--ui-wash-sage,#dde7c8)}#readingTranslate:hover{color:var(--ui-ink,#46553c)}}
+.entryDuplicate{margin:12px 0;padding:12px 14px;background:var(--ui-wash-gold,#f8efd5);border:1px solid var(--ui-line,#e4dec8);border-radius:12px;font-size:13px;overflow-wrap:anywhere}
+.entryDuplicate p{margin:0 0 8px}.entryDuplicate .soft{font-size:12px}
+
+#readingTranslate[aria-pressed=true]{background:var(--ui-wash-sage,#dde7c8);color:var(--ui-ink,#46553c)}
+.softTheme article [data-reading-translation]{font:14px/1.9 "Cijian Song","Songti SC","SimSun",serif;color:var(--ui-muted,#75806b);margin:-4px 0 24px;padding-left:12px;border-left:2px solid var(--ui-line,#dfe4cf)}
+.readingTermHeading{display:flex;align-items:center;gap:18px;margin:22px 0 8px}
+.readingTermDetail .readingTermHeading h3{margin:0;min-width:0;overflow-wrap:anywhere;font-family:var(--serif)}
+.readingTermHeading .sound{width:32px;height:32px;flex:none}
+.readingTermHeading .icon{width:17px;height:17px}
+.readingTermEdit{display:grid;place-items:center;flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--ui-raised,#f3f5e9);color:var(--ui-muted,#74845d)}
+.readingTerm{display:inline;padding:0;font:inherit;color:inherit;border:0;border-bottom:1px dashed var(--olive);border-radius:0;background:transparent;line-height:inherit;white-space:normal}
+.readingTerm:hover,.readingTerm:focus-visible{background:var(--ui-wash-gold,#f7edcb)}
+.readingCurrent{box-shadow:none}.readingTermDetail h3{font:600 28px Georgia,serif;margin:22px 0 6px}.readingTermDetail .ipa{margin-bottom:16px}.readingTermDetail .sense{margin-bottom:7px}
+
+/* Keep the viewport and its fixed navigation still at both scroll boundaries. */
+html,body{overscroll-behavior:none}

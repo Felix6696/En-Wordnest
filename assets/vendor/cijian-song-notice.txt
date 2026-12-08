@@ -1,0 +1,4 @@
+Cijian Song: Chinese glyph subset of Noto Serif CJK SC Regular.
+Source: https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+License: SIL Open Font License 1.1 (NotoSerifCJK.LICENSE).
+Converted to WOFF for bundled, offline display.

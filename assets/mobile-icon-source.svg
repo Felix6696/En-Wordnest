@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="拾词袋：装着字母卡的随身口袋">
+<rect width="128" height="128" rx="29" fill="#AFCAAE"/>
+<path d="m25 49 68-11 11 17-6 31-61 4z" fill="#B39961"/>
+<g transform="rotate(11 76 48)"><rect x="55" y="25" width="41" height="43" rx="4" fill="#CC8457"/><path d="M66 35h18" fill="none" stroke="#E7B78F" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="rotate(-11 56 54)"><rect x="32" y="22" width="46" height="56" rx="5" fill="#FFFCED"/>
+<!-- Hand-drawn two-storey a, independent of system fonts. -->
+<path d="M48 38c3-4 16-7 16 4v11q0 3 3 3m-4-14c-3 4-16 1-16 9s12 8 16-1" fill="none" stroke="#375444" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M24 48q18 13 38 14 22 1 42-10l-4 29q-1 8-8 12l-25 13q-4 2-8 0L36 94q-7-4-8-12z" fill="#F6E4AB"/>
+<path d="m35 80 2 6 26 14 27-14 2-7" fill="none" stroke="#C0A568" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.8 5"/>
+</svg>

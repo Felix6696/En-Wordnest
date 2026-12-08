@@ -1,0 +1,9 @@
+<resources>
+    <style name="CijianTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#afcaae</item>
+        <item name="android:colorAccent">#75855d</item>
+        <item name="android:windowSplashScreenBackground">#afcaae</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/pocket</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

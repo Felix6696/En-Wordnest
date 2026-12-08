@@ -1,0 +1,6 @@
+<resources>
+    <style name="CijianTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#afcaae</item>
+        <item name="android:colorAccent">#75855d</item>
+    </style>
+</resources>

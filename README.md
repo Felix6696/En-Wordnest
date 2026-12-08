@@ -1,220 +1,220 @@
-<p align="center">
-  <img src="assets/app-icon.png" width="104" alt="Wordnest app icon: a cream word pocket on a pale green background">
-</p>
+- 
 
+- <p align="center">
+    <img src="assets/app-icon.png" width="104" alt="词间应用图标：淡绿色背景上的奶黄色拾词袋">
+  </p>
 
-<h1 align="center">Wordnest · 词间</h1>
 
-<p align="center"><strong>A personal notebook for the English words you meet in real life.</strong></p>
+  <h1 align="center">词间 · Wordnest</h1>
 
-<p align="center">
-  <a href="release/词间-Android-1.0.9.apk">Download Android APK</a> ·
-  <a href="#run-the-desktop-web-app">Run on your computer</a> ·
-  <a href="#how-wordnest-works">Explore the features</a>
-</p>
+  <p align="center"><strong>把阅读、做题和生活中遇到的英语生词，放进自己的词本。</strong></p>
 
+  <p align="center">
+    <a href="release/词间-Android-1.0.9.apk">下载安卓安装包</a> ·
+    <a href="#电脑端网页版">在电脑上运行</a> ·
+    <a href="#功能介绍">查看功能介绍</a>
+  </p>
 
-Wordnest is a local-first English vocabulary notebook for Chinese-speaking learners. Instead of following a fixed course, you build a wordbook from the words and phrases you meet in articles, exercises, and everyday life. Look up a word, save the meanings that matter to you, and return to it through reading, listening, matching, and recall.
 
-The current release is **1.0.9**, available as an **Android app** and a **desktop web app you run locally**. No account is required. The interface is primarily in Simplified Chinese, with English headings and bilingual reading and study content. There is no native iOS or iPadOS package in this release.
+  **词间**是一款面向用户、以本地存储为主的英语生词本。不用跟着固定词表学：把阅读、做题或日常生活中遇到的单词和短语收录下来，留下对自己有用的释义，再通过听读、词义匹配和间隔复习巩固记忆。
 
-<p align="center">
-  <img src="docs/screenshots/01-welcome.png" width="245" alt="Wordnest welcome screen with the options to start a notebook or import a backup">
-  <img src="docs/screenshots/02-home.png" width="245" alt="Wordnest home screen with Daily Reading, Daily Review and Daily Analysis">
-  <img src="docs/screenshots/03-study.png" width="245" alt="Study screen with vocabulary collections, four study modes and a bilingual word list">
-</p>
+  当前版本为 **1.0.9**，提供 **Android 安装包**和**在电脑上本地运行的网页版**，无需注册或登录。当前没有原生 iOS 或 iPadOS 安装包。
 
+  <p align="center">
+    <img src="docs/screenshots/01-welcome.png" width="245" alt="介绍页：开启我的词间或导入已有备份">
+    <img src="docs/screenshots/02-home.png" width="245" alt="首页：每日阅读、每日复习和每日分析">
+    <img src="docs/screenshots/03-study.png" width="245" alt="学习界面：词组和书架、四种学习模式及双语词表">
+  </p>
 
-*Screenshots throughout this README show the running app at phone and desktop viewport sizes, using an example notebook. They were captured in a browser, not on an Android device. A new installation starts with an empty notebook.*
+  ## 快速开始
 
-## Get started
+  ### 安装 Android 版
 
-### Install on Android
+  1. 下载 [词间 Android 1.0.9 安装包](release/词间-Android-1.0.9.apk)。支持 **Android 8.0 及以上版本**（API 26+），如需核对文件，可查看 [SHA-256 校验值](release/SHA256.txt)。
+  2. 在手机上打开 APK。如果系统拦截安装，确认文件来源后，为打开 APK 的应用开启相应的安装权限，再重试。
+  3. 从主屏幕打开 **词间**，可以开始使用空白词本，也可以在介绍页导入已有的词间 JSON 备份。
 
-1. Download [Wordnest Android 1.0.9](release/词间-Android-1.0.9.apk). The APK requires **Android 8.0 or later** (API 26+). Its checksum is listed in [SHA256.txt](release/SHA256.txt).
-2. Open the APK on your phone. If Android blocks the installation, allow installs from the app you used to open the file, then try again.
-3. Open **词间** from your home screen. Start an empty notebook or restore a Wordnest JSON backup from the welcome screen.
+  **已经安装旧版？** 请先导出完整 JSON 备份，再直接覆盖安装，不要先卸载旧版。使用不同签名密钥打包的 APK 无法覆盖已发布的版本。
 
-**Updating an existing installation?** Export a full JSON backup first, then install the new APK over the existing app. Do not uninstall the old version first. An APK signed with a different key cannot update the official package in place.
+  ### 电脑端网页版
 
-### Run the desktop web app
+  下载或克隆本仓库，确保电脑已安装 **Python 3.9 或更新版本**。在项目根目录打开终端，执行：
 
-Download or clone this repository. With **Python 3.9+** installed, open a terminal in the project folder and run:
+  ```sh
+  python server.py
+  ```
 
-```sh
-python server.py
-```
+  然后用浏览器打开 **[http://127.0.0.1:8767/](http://127.0.0.1:8767/)**，不需要额外安装第三方 Python 包。使用时请保持服务运行；如果要继续使用原来的词本，请使用同一浏览器配置和同一网址（包括端口）。
 
-Open **[http://127.0.0.1:8767/](http://127.0.0.1:8767/)** in a modern browser. No third-party Python packages are required. Keep the server running while using the desktop app. For your existing notebook to appear, use the same browser profile and URL, including the port.
+  `127.0.0.1` 是**本机地址**，不是公开的体验网址。其他用户需要在自己的电脑上启动服务。GitHub Pages 只托管静态文件，不能运行词间的 Python 词典服务；上传仓库不等于部署了完整网页版。
 
-This is a **local address**, not a public demo. Each person runs the service on their own computer. GitHub Pages can serve static files but cannot run this project's Python and SQLite dictionary service; publishing this repository does not deploy the full web app.
+  ## 功能介绍
 
-## How Wordnest works
+  | 入口     | 可以做什么                                                 |
+  | -------- | ---------------------------------------------------------- |
+  | **首页** | 打开每日阅读和每日复习，查看今天收录、学习、复习了多少词。 |
+  | **学习** | 打开词组或书架，切换学习模式，回到上次学习的位置。         |
+  | **索引** | 按 A–Z 浏览整个词本，或用英文原词、中文释义搜索。          |
+  | **我的** | 查看熟词本和全部统计，管理备份、显示及发音设置。           |
+  | **录入** | 从底部中央的加号快速打开新词录入界面。                     |
 
-| Main area        | What you can do                                              |
-| ---------------- | ------------------------------------------------------------ |
-| **Home** · 首页  | Read today's article, open a review batch, and see what you collected, studied, or reviewed today. |
-| **Study** · 学习 | Open a vocabulary group or bookshelf, switch study modes, and pick up where you left off. |
-| **Index** · 索引 | Browse your complete A–Z vocabulary list or search for an English term or a Chinese meaning. |
-| **My** · 我的    | Open the mastered-word notebook, manage backups, view overall statistics, and change settings. |
-| **Add** · 录入   | Open the entry form from any of the four main tabs.          |
+  ### 录入生词与短语
 
-### Capture the words you actually encounter
+  输入英文单词或短语，选择要存入的词组。如果内置词典有匹配，词间会自动填入音标、中文释义和词形变化。不同词性和对应释义可以分行填写，也可以手动补充相关短语或笔记。
 
-Type an English word or phrase and choose where to save it. When a dictionary entry is available, Wordnest fills in pronunciation notation, Chinese meanings, and word forms. You can edit the result, add or remove part-of-speech and meaning rows, or enter everything manually. Optional fields hold related phrases and personal notes.
+  录入时会检查词本里是否已有同一个词。有重复时会提示它所在的位置，可以直接查看或编辑原词条，不用重复录入。在「每日阅读」里，遇到文中带虚线的词，也可以打开词汇详情，再点加号收录。
 
-Wordnest checks for entries already in the notebook. If you try to add the same word again, it tells you where it is saved and lets you open the existing entry instead of creating a duplicate. You can also look up an underlined term in **Daily Reading** and add it from the vocabulary detail panel.
+  <p align="center">
+    <img src="docs/screenshots/04-add-entry.png" width="265" alt="录入 glimmer 后，词典自动填入音标和分行显示的词性与释义">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/04-add-entry.png" width="265" alt="The Add Entry form showing an automatic dictionary match for glimmer and separate meaning rows">
-</p>
 
+  ### 用词组和书架管理词本
 
-### Organize groups and bookshelves
+  每个**词组**最多收录 **30 个词条**。可以指定词组，也可以让词间自动分配。如果某组曾经收满 30 个词条，后来删掉了其中一个，系统不会把后面词组的词拉过来补位。
 
-A vocabulary **group** holds up to **30 entries**. You can choose a target group yourself, or let Wordnest assign one. If a group has already reached 30 and you later remove an entry, Wordnest does not pull words from a later group to fill the gap.
+  - **自定义外观：** 可修改词组或书架的名字、封面颜色和图标。图标下的 **G** 代表词组，**S** 代表书架。
+  - **整理顺序：** 在整理界面可以排序和编辑，也可以看到实时进度，如 `20/30` 和 `熟记5/20`。书架显示收纳的词组数，以及已经全部熟记的词组数。
+  - **按主题归档：** 把几个词组收进同一个书架后，它们就不再重复显示在外层。既可以只学习书架里的某一组，也能打开「全部汇总」，连续浏览整架的词汇。
+  - **调整归属：** 可以在书架内重排词组、移出词组，也可以复制词组或书架并粘贴到所选项下方。解散书架不会删除其中的词组和词汇。
 
-- Give a group or shelf a custom title, cover color, and icon. The **G** and **S** markers distinguish groups from shelves.
-- Use the organizer to see all collections, change their order, and check live progress such as `20/30` entries and `5/20` mastered. A shelf shows how many groups it contains and how many are mastered.
-- Put selected groups in a **bookshelf**. They are then navigated through that shelf rather than shown again as separate top-level collections. Study a single group, or open the shelf's combined vocabulary in one continuous list.
-- Reorder groups inside a shelf or move them back out. Dissolving a shelf keeps its groups and vocabulary. The editor also supports copying a collection and pasting it below the selected item.
+  <p align="center">
+    <img src="docs/screenshots/06-organize.png" width="265" alt="词组整理界面：显示书架、架内词组和熟记进度">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/06-organize.png" width="265" alt="Collection organizer showing a bookshelf, two nested groups, and live mastery counts">
-</p>
 
+  ### 四种学习模式
 
-### Study in four different ways
+  | 模式         | 使用方法                                                     |
+  | ------------ | ------------------------------------------------------------ |
+  | **双语**     | 同时显示英文、音标、词性和中文释义。点喇叭听单词发音。       |
+  | **英义**     | 有现成释义时，先显示一条英文释义；点句子可查看全部释义。发音、句子翻译和词义由不同按钮控制。也可以自定义英文释义和对应翻译。部分短语没有可自动匹配的英文释义。 |
+  | **记忆模式** | 先看英文，回想词义后再点词条揭晓中文。不揭晓也可以点喇叭听发音。 |
+  | **词义匹配** | 可选择英文选中文（En → Cn）或中文选英文（Cn → En），从四个选项中作答。多义词出题时只取一个简短的词义。选错会标红，但不会提前揭晓；选对后，选项会以双语显示。开启「答对自动下一题」时，只有第一次就答对才会自动跳过。 |
 
-| Mode                           | What you see and do                                          |
-| ------------------------------ | ------------------------------------------------------------ |
-| **Bilingual** · 双语           | See the word, its phonetic transcription, and its Chinese senses. Tap the speaker to hear the word. |
-| **English Definitions** · 英义 | See a short English definition when available. Tap it to open all saved definitions. Use separate controls to hear the sentence, show its Chinese translation, or reveal the word's saved meaning. You can add your own English definition and translation. Some phrases have no automatic English definition. |
-| **Memory** · 记忆模式          | Start with the English word and reveal its Chinese meaning only when you tap the row. The speaker remains available before you reveal the answer. |
-| **Meaning Match** · 词义匹配   | Pick the correct answer from four choices in either **En → Cn** or **Cn → En**. The quiz uses one concise sense for a multi-sense entry. A wrong choice is marked in red but does not reveal the answers; the options become bilingual once you answer correctly. Optional auto-advance applies only to a first-attempt correct answer. |
+  「初序」以录入顺序为基础，熟记次数较多的词会放到后面；「乱序」每点一次都会重新随机排列。下次打开「学习」时，可以继续上一次的学习位置。
 
-Use **Initial Order** (初序) for an insertion-based list, with familiar entries placed later, or **Shuffle** (乱序) to reshuffle on every tap. Wordnest remembers your study location so you can return to it later.
+  <p align="center">
+    <img src="docs/screenshots/05-meaning-match.png" width="265" alt="词义匹配：四个选项、出题方向和答对自动下一题开关">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/05-meaning-match.png" width="265" alt="Four-choice Meaning Match question with direction selector and optional auto-advance">
-</p>
 
+  #### 标记熟词，不移走原词条
 
-#### Track familiarity without losing the original entry
+  在双语和记忆模式中，向左滑动词条即可选择「熟记」或「忘记」。熟记次数用罗马数字表示，点一次「熟记」加一，点一次「忘记」减一，最低为零。达到 **III** 时，词条会自动进入「我的熟词本」，并在原词组中保留且带有熟记标记。从熟词本移出后，次数回到 **II**，标记取消，下次达到 **III** 时可以重新收录。
 
-In Bilingual and Memory modes, swipe a row to mark **Remembered** (熟记) or **Forgotten** (忘记). Remembered adds one to the familiarity score; Forgotten subtracts one, down to zero. The app displays the score in Roman numerals. At **III**, the entry appears in **My Mastered Words** and stays in its original group with a mastery marker. Removing it from the mastered list resets it to **II**, so it can qualify again on the next Remembered action.
+  非空词组里的所有词条都熟记后，该词组会被标记；书架里所有词组都熟记后，书架也会被标记。新熟记的词组或书架会移到列表末尾，也可以手动排序。失去熟记标记后，会按整理时保留的顺序回到原来的位置。
 
-A non-empty group is mastered when all its entries are mastered, and a non-empty shelf is mastered when every group in it is mastered. Newly mastered collections move to the end; you can still rearrange them by hand. If a collection loses mastery, it can return to the position saved in the organizer order.
+  #### 什么算作「今日学习词汇」？
 
-#### What counts as a studied word?
+  同一个词在**同一个自然日**完成以下四种模式中的**任意三种**，才会计入今日学习：
 
-For **Today's Studied Vocabulary**, a word must receive credit in **at least three distinct modes on the same local calendar day**:
+  1. **双语：** 点读单词，且发音已经开始播放。
+  2. **英义：** 点读该词的英文释义句子，且发音已经开始播放。
+  3. **记忆模式：** 揭晓中文释义，**或**点读单词并开始播放，两种操作只算同一个模式。
+  4. **词义匹配：** 对该词提交一次答案，不要求一次答对。
 
-1. Play the word in **Bilingual** mode and let the audio start.
-2. Play its English definition sentence in **English Definitions** mode and let the audio start.
-3. Reveal its meaning **or** play its pronunciation in **Memory** mode. These count as one mode, not two.
-4. Submit an answer for that word in **Meaning Match**. You do not have to get the first attempt right to receive study credit.
+  反复使用同一种模式不会重复累计。只录入词条或只点击「熟记」，不会直接计入今日学习词汇。
 
-Repeated taps in one mode do not count as additional modes. Adding a word or marking it Remembered does not by itself mark it as studied for that day.
+  ### 按间隔复习：温习、匹配、回忆
 
-### Review on a spaced schedule
+  词间采用参考**艾宾浩斯记忆规律**的间隔计划，复习节点为学习后的第 **1、3、7、14、30 天**。达到学习条件的词按学习日期分批。**每组最多 30 词，是词组容量，不是每日复习上限**；同一天学过的多个词组可以进入同一批。即使昨天没学新词，仍可以复习之前到期的内容。没有到期任务时，词间也可能从以前已排入计划的词中提供额外练习。
 
-Wordnest uses an **Ebbinghaus-inspired** schedule with checkpoints on **days 1, 3, 7, 14, and 30** after the study date. Qualifying words enter a batch based on the date you studied them. The **30-entry group capacity is not a daily review limit**: a study-date batch can include words from several groups. Older batches can still be due even if you collected or studied nothing yesterday. When nothing is due, the app can offer extra practice from previously scheduled words.
+  如果想静音学习，可以点「加入复习计划」，把当前词组或书架中的词加入计划，不必先达到三个模式的要求。手动加入不会增加今日学习统计，也不会让已加入的词重新计时。
 
-If you prefer to study silently, **Add to Review Plan** (加入复习计划) lets you schedule the words in the current group or shelf view without first completing the three-mode rule. This does not add them to the day's Studied count.
+  | 关卡          | 怎么完成                                                     |
+  | ------------- | ------------------------------------------------------------ |
+  | **01 · 温习** | 查看双语词表和音标，可听发音。逐词勾选后进入下一关。         |
+  | **02 · 匹配** | 混合英文选中文和中文选英文的四选一题，全部答对后解锁下一关。 |
+  | **03 · 回忆** | 先回想词义，再揭晓答案，选择「记住了」或「还不熟 · 再练」。标为不熟的词会安排到次日巩固。 |
 
-| Stage           | How it works                                                 |
-| --------------- | ------------------------------------------------------------ |
-| **01 · Review** | Read the bilingual list, listen if needed, and check each word before continuing. |
-| **02 · Match**  | Answer four-choice questions in both directions. You must clear the matching queue before moving on. |
-| **03 · Recall** | Think of the meaning before revealing it, then choose **Remembered** or **Practise Again**. Words flagged as difficult are due for reinforcement the next day. |
+  中途退出后可以继续。每日复习卡片的预览入口可以用示例词查看三关，不会写入词本或学习统计。
 
-A session can be paused and resumed. The Daily Review preview shows the three stages with example words and does not add anything to your vocabulary or statistics.
+  <p align="center">
+    <img src="docs/screenshots/09-review.png" width="245" alt="第一关温习：双语词表、发音按钮和勾选进度">
+    <img src="docs/screenshots/10-review-match.png" width="245" alt="第二关匹配：英文选中文的四选一题">
+    <img src="docs/screenshots/11-review-recall.png" width="245" alt="第三关回忆：揭晓答案后选择记住了或再练">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/09-review.png" width="245" alt="Review stage one with a bilingual checklist, audio buttons and a progress bar">
-  <img src="docs/screenshots/10-review-match.png" width="245" alt="Review stage two with an English-to-Chinese multiple-choice question">
-  <img src="docs/screenshots/11-review-recall.png" width="245" alt="Review stage three after revealing the answer, with buttons to practise again or mark remembered">
-</p>
 
+  ### 在文章和故事中听读
 
-### Read, listen, and learn from context
+  **每日阅读**会轮换展示原创的中等难度英语短文。点击文章中带虚线的词，可以查看详情、听发音或收录到词本。底部悬浮播放器支持开始或暂停、按句前进和后退、从头播放，以及切换显示对应段落下方的中文翻译。
 
-**Daily Reading** offers a rotating selection of original, intermediate-level English articles. Tap an underlined term to view its details, hear its pronunciation, or add it to your notebook. The floating player lets you start or pause, move backward or forward by sentence, restart from the beginning, and show Chinese translations beneath the corresponding English passages.
+  **词组故事**是可选功能。一个词组当前满 30 个词条后，就可以为它生成故事，尽量用上全部词汇。默认在本地生成线索故事。保存的故事可再次打开，支持听读；有中文译文时，也可在播放器里切换显示。电脑端可以配置外部故事服务，但不配置也能使用本地故事。
 
-**Group Stories** give your own vocabulary a reading context. Once a group contains 30 entries, you can choose to generate a story that aims to use all 30. The default is a locally generated clue story. Saved stories have a reading view with audio controls and a translation toggle when a Chinese version is available. On desktop, an optional story provider can be configured; it is not required for local story generation.
+  <p align="center">
+    <img src="docs/screenshots/08-daily-reading.png" width="265" alt="每日阅读：短文、带虚线的重点词和底部悬浮播放器">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/08-daily-reading.png" width="265" alt="Daily Reading article with underlined vocabulary and a floating audio and translation player">
-</p>
 
+  ### 查找词汇、查看统计和调整设置
 
-### Find a word and see your progress
+  **单词索引**按 A–Z 展示词本。右侧字母栏会跟随当前浏览位置高亮，也可以点击某个字母跳转。搜索结果随输入变化：**英文完全匹配 → 英文开头匹配 → 英文包含匹配 → 中文释义匹配**，同一优先级内按字母排序。搜索不会改动词组或学习顺序。
 
-**All Words** is an A–Z index across your notebook. Its side rail follows the visible letter section and lets you jump directly to a letter. Search results update as you type: exact English matches come first, followed by English prefixes, English substring matches, and Chinese meaning matches. Within each rank, results stay alphabetical. Search does not change your groups or study order.
+  **每日分析**实时显示今天录入、学习和复习的词汇数量。可以从图表下方的分类进入明细，查看具体词汇。每日统计按设备本地日期在午夜切换。「我的 → 全部统计」可查看累计收录、词组、书架及词性分布。
 
-**Daily Analysis** shows today's collected, studied, and reviewed vocabulary. The chart and totals update as you use the app, and you can open a category to see the entries behind its count. Daily counts roll over at midnight according to the device's local date. **Overall Statistics** summarizes the notebook, groups, shelves, and the breakdown by part of speech.
+  **显示设置**提供浅色、深色和暖米色的护眼模式。**发音设置**可选择美式或英式英语、设备可用的音色和语速，并试听。发音由设备或浏览器提供，实际音色和可用性可能因平台而异。
 
-In **Settings**, choose Light, Dark, or a warmer, softer eye-comfort theme. Pronunciation settings include American or British English, available voices, a speech-rate slider, and a sample button. Speech is provided by the device or browser; the available voices and their sound vary by platform.
+  <p align="center">
+    <img src="docs/screenshots/07-index.png" width="265" alt="单词索引：输入英文开头字母即时筛选，并显示右侧字母栏">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/07-index.png" width="265" alt="A–Z index filtering the example notebook by an English word prefix">
-</p>
 
+  ### 备份数据与导出学习资料
 
-### Keep a backup or export a study sheet
+  | 导出类型                | 入口                              | 用途                                                         |
+  | ----------------------- | --------------------------------- | ------------------------------------------------------------ |
+  | **完整 JSON 备份**      | 我的 → 数据管理                   | 换设备、换浏览器或重装后恢复。包含词条、词组和书架、故事、学习与复习记录及设置。 |
+  | **Word、PDF、Markdown** | 我的 → 设置 → 词本设置 → 词本导出 | 选择一个或多个词组，生成用于阅读、分享或打印的文档。英文和中文释义同行，音标放在英文下方，每个词性与它对应的释义放在一起。**不能**用于恢复应用数据。 |
 
-| Export                     | Where to find it                                         | What it is for                                               |
-| -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| **Full JSON backup**       | **My → Data Management** (我的 → 数据管理)               | Restoring your notebook on another device or browser. Includes vocabulary, collection structure, saved stories, study and review records, and settings. |
-| **Word, PDF, or Markdown** | **Wordbook Export** (词本导出), in the notebook settings | Reading, sharing, or printing selected groups. Each entry includes the English word, phonetic transcription where available, and all saved parts of speech and Chinese senses. It cannot restore the app's data. |
+  JSON 导入会**替换**目标设备的词本，不会合并。导入前如需保留目标词本，请先备份。清除词间数据需确认，完成后会返回介绍页。备份可能包含私人笔记，不要提交到公开仓库。
 
-A JSON import **replaces** the destination notebook; it is not a merge. Save a separate copy of the destination notebook before importing. Clearing data is a confirmed action that returns you to the welcome screen. Backups may contain private notes, so do not commit them to a public repository.
+  <p align="center">
+    <img src="docs/screenshots/12-backup.png" width="245" alt="数据管理：导出完整备份、导入备份和清除数据">
+    <img src="docs/screenshots/13-wordbook-export.png" width="245" alt="词本导出：选择词组和 Word、PDF、Markdown 文件格式">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/12-backup.png" width="245" alt="Data Management panel with options to export a backup, import a backup, or clear local data">
-  <img src="docs/screenshots/13-wordbook-export.png" width="245" alt="Wordbook Export panel with group selection and Word, PDF and Markdown formats">
-</p>
 
+  ## 数据存储与联网说明
 
-## Local storage and connectivity
+  词本和学习记录默认保存在当前设备的应用或浏览器中，**Android 端与电脑网页版不会自动同步**。在卸载、清除数据或换设备前，请确认已有一份保存在应用之外的 JSON 备份。
 
-Vocabulary and learning records stay in the current app or browser unless you export them. **Android and the desktop browser do not sync automatically.** Uninstalling the app or clearing browser data can remove your notebook, so keep a JSON backup outside the app.
+  基础词本、内置词典、练习和文档导出都不需要登录云端账号。桌面端查英汉词典时连接的是本机 Python 服务，不是在线词典。部分功能可能需要互联网，例如没有本地译文时的在线翻译、由网络提供的音色，以及自行配置的外部故事服务。并不是每个词条都能自动生成英义或译文。
 
-The core notebook, bundled dictionaries, practice, and document exports are designed to work without a cloud account. The desktop dictionary uses the Python service on your computer, not an internet dictionary. Some optional services need connectivity: online translation when a local translation is unavailable, speech voices provided over the network, and the optional external story provider. Generated definitions and translations are not guaranteed for every entry.
+  ## 项目结构
 
-## Project structure
+  <p align="center">
+    <img src="docs/screenshots/14-desktop-study.png" width="920" alt="电脑端学习界面：左侧为词组和书架，右侧为双语词表">
+  </p>
 
-<p align="center">
-  <img src="docs/screenshots/14-desktop-study.png" width="920" alt="Desktop Wordnest study layout with the collections sidebar and bilingual vocabulary list">
-</p>
 
+  | 文件或目录                                                   | 说明                                                         |
+  | ------------------------------------------------------------ | ------------------------------------------------------------ |
+  | [`index.html`](index.html)、[`assets/`](assets/)、[`sw.js`](sw.js) | 共享的前端页面、样式、学习逻辑、词典资源和网页缓存。         |
+  | [`server.py`](server.py)、[`data/`](data/)                   | 本地网页服务和公共 SQLite 英汉词典。这个数据库是随应用分发的词典，不是个人词本。 |
+  | [`mobile/`](mobile/)                                         | Android WebView 外壳、设备发音和文件操作桥接、打包工具。     |
+  | [`release/`](release/)                                       | 当前签名的 Android 安装包和 SHA-256 校验值。                 |
+  | [`docs/screenshots/`](docs/screenshots/)                     | 本文引用的界面截图；不影响应用运行。                         |
+  | [`build-english-dictionary.py`](build-english-dictionary.py) | 重建英文释义词典分片的维护脚本；日常使用无需运行。           |
 
-| Path                                                         | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [`index.html`](index.html), [`assets/`](assets/), [`sw.js`](sw.js) | Shared HTML, CSS, JavaScript, dictionary assets, and web caching. |
-| [`server.py`](server.py), [`data/`](data/)                   | Local Python server and bundled public SQLite dictionary. The SQLite dictionary is not a user's notebook. |
-| [`mobile/`](mobile/)                                         | Android WebView wrapper, native speech and file handling, and the APK build script. |
-| [`release/`](release/)                                       | Current signed Android APK and SHA-256 checksum.             |
-| [`docs/screenshots/`](docs/screenshots/)                     | Screenshots for this README. They are not needed to run the app. |
+  ### 构建 Android 安装包
 
-### Build the Android app
+  在 Windows 上安装 **JDK 17 或更新版本**、**Android SDK 35** 及对应的构建工具。设置 `JAVA_HOME` 和 `ANDROID_HOME` 后，在项目根目录运行：
 
-On Windows, install **JDK 17+** and **Android SDK 35** with the corresponding build tools. Set `JAVA_HOME` and `ANDROID_HOME`, then run:
+  ```sh
+  python mobile/build.py
+  ```
 
-```sh
-python mobile/build.py
-```
+  发布签名凭据**不包含在仓库中**。脚本把本机签名材料保存在 `%LOCALAPPDATA%/CijianBuild/signing`。如果使用新密钥构建，产物不能覆盖仓库中由原密钥签名的安装包。发布正式升级时要保留原签名密钥，并递增版本号和版本代码。
 
-The release signing credentials are **not** included in this repository. The script keeps the local signing material under `%LOCALAPPDATA%/CijianBuild/signing`. A build signed with a new key is not an in-place update for the distributed APK. When preparing an official update, preserve the original signing key and increment the version name and version code.
+  在 GitHub 上分享 APK 时，可以在 **Releases** 附上安装包和校验文件，方便他人下载。APK 和 SQLite 词典超过 GitHub 网页单文件上传的大小限制，请使用 Git 或 GitHub Desktop 提交并推送，不要逐个在网页中拖拽上传。
 
-If you publish the APK on GitHub, a **Release** is a convenient download page. The APK and the SQLite dictionary exceed GitHub's browser upload limit, so use Git or GitHub Desktop to push the repository rather than uploading every file through the browser.
+  ### 配置可选的外部故事服务
 
-### Optional story provider
+  电脑端可以连接兼容 `chat/completions` 的服务。设置 `WORDNEST_STORY_URL`（完整接口地址）和 `WORDNEST_STORY_MODEL`（模型名）；如果服务商需要密钥，再设置 `WORDNEST_STORY_KEY`。主动选择用外部服务生成故事时，会发送所选词汇及释义。不要将 API 密钥提交到仓库。
 
-The desktop server can use a compatible `chat/completions` endpoint when `WORDNEST_STORY_URL` and `WORDNEST_STORY_MODEL` are set. `WORDNEST_STORY_KEY` is optional if the provider does not require a key. When you opt in to generate a story with that provider, the selected words and their meanings are sent for generation. Keep API keys out of version control.
+  ## 第三方资源与许可
 
-## Credits and third-party notices
-
-- The bundled English–Chinese lookup dictionary is based on [ECDICT](https://github.com/skywind3000/ECDICT). See [`data/LICENSE-ecdict.txt`](data/LICENSE-ecdict.txt).
-- Notices for bundled fonts and document export libraries are in [`assets/vendor/`](assets/vendor/). Keep these notices with the relevant assets when redistributing them.
+  - 内置英汉查询词典基于 [ECDICT](https://github.com/skywind3000/ECDICT)，许可见 [`data/LICENSE-ecdict.txt`](data/LICENSE-ecdict.txt)。
+  - 随应用分发的字体、文档导出库等第三方资源声明见 [`assets/vendor/`](assets/vendor/)。分享或重新分发时，请保留对应的许可和声明。

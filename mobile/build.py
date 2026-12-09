@@ -51,6 +51,6 @@ def build():
         run(TOOLS/'zipalign.exe','-f','4','unsigned.apk','aligned.apk'); store=key(env)
         signer=[JDK/'java.exe','-jar',TOOLS/'lib/apksigner.jar']; run(*signer,'sign','--ks',store,'--ks-key-alias','cijian','--ks-pass','env:CI_KEY_PASS','--out','signed.apk','aligned.apk');run(*signer,'verify','--verbose','--print-certs','signed.apk');run(TOOLS/'zipalign.exe','-c','4','signed.apk')
         with zipfile.ZipFile(w/'signed.apk') as z: assert z.testzip() is None
-        RELEASE.mkdir(exist_ok=True);out=RELEASE/'词间-Android-1.0.9.apk';shutil.copyfile(w/'signed.apk',out);(RELEASE/'SHA256.txt').write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n',encoding='utf-8');print(out,flush=True)
+        RELEASE.mkdir(exist_ok=True);out=RELEASE/'词间-Android-1.0.10.apk';shutil.copyfile(w/'signed.apk',out);(RELEASE/'SHA256.txt').write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n',encoding='utf-8');print(out,flush=True)
 if __name__=='__main__': build()
 

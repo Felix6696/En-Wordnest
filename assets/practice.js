@@ -1,19 +1,34 @@
 'use strict';
 // The daily ledger stores vocabulary snapshots, not clicks. Old notebooks need no migration.
 let dailyView=location.hash==='#daily',detailKind=null,dayTimer=0,shownDay='';
-const metrics={added:{label:'今日录入词汇',en:'COLLECTED',icon:'pen',color:'#efa77f',pastel:'#f6e4d6',note:'今天亲手录入的新词'},learned:{label:'今日学习词汇',en:'STUDIED',icon:'sound',color:'#8ebce3',pastel:'#e6ebf3',note:'同一词今天完成双语、英义、记忆、匹配中的至少三项'},remembered:{label:'今日记住词汇',en:'RECALLED',icon:'check',color:'#8cc8a5',pastel:'#e7eede',note:'今天点过「熟记」的词'}};
+const metrics={added:{label:'今日录入词汇',en:'COLLECTED',icon:'pen',color:'#efa77f',pastel:'#f6e4d6',note:'今天亲手录入的新词'},learned:{label:'今日学习词汇',en:'STUDIED',icon:'sound',color:'#8ebce3',pastel:'#e6ebf3',note:'同一词今天完成至少两种学习模式，并点过至少一次「熟记」'},remembered:{label:'今日记住词汇',en:'RECALLED',icon:'check',color:'#8cc8a5',pastel:'#e7eede',note:'今天点过「熟记」的词'}};
 const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function dailyLedger(s){const date=localDay();if(s.daily?.date!==date)s.daily={date,added:[],learned:[],remembered:[]};return s.daily}
 function logWord(s,kind,w){dailyLedger(s);const list=s.daily[kind]??=[];if(list.some(x=>x.word.toLowerCase()===w.word.toLowerCase()))return false;list.push({word:w.word,meaning:w.meaning||'',at:Date.now()});return true}
 function dailyValid(s){if(!s.daily)return true;return typeof s.daily.date==='string'&&(s.daily.studySteps===undefined||(Array.isArray(s.daily.studySteps)&&s.daily.studySteps.every(x=>x&&typeof x.word==='string'&&Number.isInteger(x.mask)&&x.mask>0&&x.mask<16)))&&(s.daily.reviewAnswers===undefined||(Number.isSafeInteger(s.daily.reviewAnswers?.total)&&Number.isSafeInteger(s.daily.reviewAnswers.correct)&&s.daily.reviewAnswers.total>=s.daily.reviewAnswers.correct&&s.daily.reviewAnswers.correct>=0))&&[...Object.keys(metrics),...['reviewed','reviewDifficult'].filter(k=>s.daily[k]!==undefined)].every(k=>Array.isArray(s.daily[k])&&s.daily[k].every(x=>x&&typeof x.word==='string'&&typeof x.meaning==='string'&&Number.isFinite(x.at)))}
 // Each bit is one distinct way of studying this vocabulary on this local date.
 const studyBits={dual:1,eng:2,memory:4,match:8};
+const STUDY_MODE_MIN=2;
+const studyWordKey=w=>w.word.toLowerCase();
+const studyModeCount=mask=>Object.values(studyBits).filter(bit=>mask&bit).length;
+function studyEvidence(ledger){
+ const masks=new Map(),remembered=new Set((ledger?.remembered||[]).map(studyWordKey));
+ for(const step of ledger?.studySteps||[]){const key=studyWordKey(step);masks.set(key,(masks.get(key)||0)|step.mask)}
+ return {masks,remembered};
+}
+function qualifyDailyStudy(s,w){
+ const ledger=dailyLedger(s),key=studyWordKey(w);
+ if(!ledger.remembered.some(x=>studyWordKey(x)===key))return;
+ const mask=(ledger.studySteps||[]).reduce((bits,x)=>studyWordKey(x)===key?bits|x.mask:bits,0);
+ if(studyModeCount(mask)<STUDY_MODE_MIN)return;
+ logWord(s,'learned',w);reviewEnroll(s,w,ledger.date,'learned');
+}
 function markStudyStep(s,w,mode){
  const bit=studyBits[mode];if(!bit)return false;
  const steps=dailyLedger(s).studySteps??=[],key=w.word.toLowerCase();let entry=steps.find(x=>x.word===key);
  if(!entry){entry={word:key,mask:0};steps.push(entry)}if(entry.mask&bit)return false;
  entry.mask|=bit;s.lastStudyDay=localDay();
- if(Object.values(studyBits).filter(b=>entry.mask&b).length>=3){logWord(s,'learned',w);reviewEnroll(s,w,localDay(),'learned')}
+ qualifyDailyStudy(s,w);
  return true;
 }
 function recordStudyStep(w,mode){if(!w)return false;const n=structuredCopy(state);return !markStudyStep(n,w,mode)||save(n)}
@@ -396,27 +411,29 @@ function refreshDailyDisplay(){
 }
 const stepLabels={dual:'双语听词音',eng:'英义听句子',memory:'记忆看释义或听音',match:'词义匹配作答'};
 function pendingStudyMarkup(learned,opened){
- const recorded=new Set(learned.map(x=>x.word.toLowerCase())),pending=new Map();
- for(const {word,mask} of dayList('studySteps')){const key=word.toLowerCase();if(!recorded.has(key))pending.set(key,(pending.get(key)||0)|mask)}
- const rows=[];if(pending.size){
-  const names=new Map(all().map(w=>[w.word.toLowerCase(),w.word]));
-  for(const [key,mask] of pending){const done=[],next=[];
-   for(const [mode,bit] of Object.entries(studyBits))(mask&bit?done:next).push(stepLabels[mode]);
-   if(!done.length||done.length>=3)continue;
-   rows.push(`<li><div class="stepHeading"><b lang="en">${esc(names.get(key)||key)}</b><span>${done.length}/3</span></div><p>已完成：${done.join('、')}</p><small>还差${3-done.length}项，可选：${next.join('、')}</small></li>`);
-  }
+ const recorded=new Set(learned.map(studyWordKey)),{masks,remembered}=studyEvidence(state.daily?.date===localDay()?state.daily:null);
+ const rows=[];
+ for(const w of all()){
+  const key=studyWordKey(w),mask=masks.get(key)||0,marked=remembered.has(key);
+  if(recorded.has(key)||(!mask&&!marked))continue;
+  const done=[],next=[];
+  for(const [mode,bit] of Object.entries(studyBits))(mask&bit?done:next).push(stepLabels[mode]);
+  const remaining=Math.max(0,STUDY_MODE_MIN-done.length);
+  const missing=[remaining?`再完成${remaining}种模式，可选：${next.join('、')}`:'',marked?'':'今天点一次「熟记」'].filter(Boolean);
+  if(!missing.length)continue;
+  rows.push(`<li><div class="stepHeading"><b lang="en">${esc(w.word)}</b><span>${Math.min(done.length,STUDY_MODE_MIN)}/${STUDY_MODE_MIN}模式</span></div><p>${done.length?'已完成：'+done.join('、'):'尚未完成学习模式'}<br>${marked?'今天已点熟记':'今天未点熟记'}</p><small>还需：${missing.join('；')}</small></li>`);
  }
- return `<details class="studyPending"${opened?' open':''}><summary>进行中 <span>${rows.length}词</span></summary>${rows.length?`<ul>${rows.join('')}</ul>`:'<p>暂无进行中的词。完成第一项学习动作后，就能在这里看到进度。</p>'}</details>`;
+ return `<details class="studyPending"${opened?' open':''}><summary>进行中 <span>${rows.length}词</span></summary>${rows.length?`<ul>${rows.join('')}</ul>`:'<p>暂无进行中的词。完成一种学习模式或点一次「熟记」后，就能在这里看到进度。</p>'}</details>`;
 }
 function dailyDetail(k,opened=false){
  if(k==='reviewed'){reviewAnalysis();return}if(!metrics[k])return;
  const list=dayList(k),isStudy=k==='learned';
- const records=list.length?list.slice().reverse().map(x=>`<div class="dailyItem"><div><b>${esc(x.word)}</b><small>${esc(x.meaning||'待补充释义')}</small></div><time>${new Date(x.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})}</time></div>`).join(''):`<div class="empty">${isStudy?'今天还没有达到三项的词。':'今天还没有这项记录。'}</div>`;
+ const records=list.length?list.slice().reverse().map(x=>`<div class="dailyItem"><div><b>${esc(x.word)}</b><small>${esc(x.meaning||'待补充释义')}</small></div><time>${new Date(x.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})}</time></div>`).join(''):`<div class="empty">${isStudy?'今天还没有符合学习条件的词。':'今天还没有这项记录。'}</div>`;
  modal(metrics[k].label,`<p class="hint">${metrics[k].note} · ${isStudy?'已达标':''}${list.length}个不同单词</p>${isStudy?pendingStudyMarkup(list,opened):''}${records}`,localDay()+' / '+metrics[k].en);detailKind=k;
 }
 function memoryScore(w){return Number.isSafeInteger(w.score)?Math.max(0,w.score):w.familiar?1:0}
 function roman(n){if(!n||n>3999)return String(n);let s='';for(const [v,t] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=t;n-=v}return s}
-function recallWord(id,remember){const next=structuredCopy(state),w=next.groups.flatMap(g=>g.words).find(x=>x.id===+id);if(!w)return;next.lastStudyDay=localDay();w.score=Math.max(0,memoryScore(w)+(remember?1:-1));if(w.score<3)delete w.masteredExcluded;if(remember){logWord(next,'remembered',w);next.knownSerial=next.groups.reduce((n,g)=>g.words.reduce((m,x)=>Math.max(m,x.familiar||0),n),next.knownSerial||0)+1;w.familiar=next.knownSerial}else if(!w.score)delete w.familiar;if(save(next)){revealed.delete(w.id);if(d.open)close();render()}}
+function recallWord(id,remember){const next=structuredCopy(state),w=next.groups.flatMap(g=>g.words).find(x=>x.id===+id);if(!w)return;next.lastStudyDay=localDay();w.score=Math.max(0,memoryScore(w)+(remember?1:-1));if(w.score<3)delete w.masteredExcluded;if(remember){logWord(next,'remembered',w);next.knownSerial=next.groups.reduce((n,g)=>g.words.reduce((m,x)=>Math.max(m,x.familiar||0),n),next.knownSerial||0)+1;w.familiar=next.knownSerial;qualifyDailyStudy(next,w)}else if(!w.score)delete w.familiar;if(save(next)){revealed.delete(w.id);if(d.open)close();render()}}
 function newShelfKey(l){let i=1;while(l.shelves.some(sh=>sh.id==='s'+i||sh.name==='Shelf '+pad(i)))i++;l.serial=Math.max(l.serial,i);return 's'+i}
 function shelfSort(k){
  const sh=item(k);if(!sh)return;

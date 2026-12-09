@@ -53,13 +53,14 @@ function initializeReview(){
  if(storageBad||localTabStale)return;
  if(state.review){
   const fixed=a=>a.join()===REVIEW_INTERVALS.join();
-  // The previous release kept the latest day's four-mode evidence but enrolled on first audio.
+  // Keep recorded history. Recover a missing batch from retained evidence only if both requirements were met.
   const ledger=state.daily,byWord=new Map(state.groups.flatMap(g=>g.words.map(w=>[reviewKey(w),w])));
   const existing=new Set(state.review.records.filter(x=>!x.manual&&x.first===ledger?.date).map(x=>x.key));
-  const missing=(ledger?.studySteps||[]).filter(x=>Object.values(studyBits).filter(b=>x.mask&b).length>=3&&!existing.has(x.word)&&byWord.has(x.word));
+  const {masks,remembered}=studyEvidence(ledger);
+  const missing=ledger?.date&&reviewDateValid(ledger.date)&&ledger.date<=localDay()?[...masks].filter(([key,mask])=>studyModeCount(mask)>=STUDY_MODE_MIN&&remembered.has(key)&&!existing.has(key)&&byWord.has(key)).map(([key])=>key):[];
   if(!missing.length&&fixed(state.review.intervals)&&state.review.records.every(x=>fixed(x.intervals)))return;
   const n=structuredCopy(state);n.review.intervals=REVIEW_INTERVALS.slice();
-  for(const x of missing)reviewEnroll(n,byWord.get(x.word),ledger.date,'learned');
+  for(const key of missing){const w=byWord.get(key);reviewEnroll(n,w,ledger.date,'learned');if(ledger.date===localDay())logWord(n,'learned',w)}
   for(const x of n.review.records){if(fixed(x.intervals))continue;x.intervals=REVIEW_INTERVALS.slice();
    if(x.complete){x.step=x.intervals.length;continue}
    // Keep completed work and tomorrow's remedial appointment; never postpone overdue work.
@@ -71,7 +72,7 @@ function initializeReview(){
  const n=structuredCopy(state);reviewEnsure(n);
  // Recover only actual retained listening records, never infer history from word creation.
  for(const x of n.daily?.learned||[]){const date=localDay(new Date(x.at)),w=n.groups.flatMap(g=>g.words).find(w=>reviewKey(w)===x.word.trim().toLowerCase());if(w&&date===n.daily.date&&date<=localDay())reviewEnroll(n,w,date)}
- save(n);
+ if(save(n))initializeReview();
 }
 function reviewPool(s=state){const keys=new Set(s.groups.flatMap(g=>g.words.map(reviewKey)));return (s.review?.records||[]).filter(r=>keys.has(r.key))}
 function reviewDue(pool=reviewPool()){const today=localDay();return pool.filter(r=>!r.complete&&r.due<=today).sort((a,b)=>a.due.localeCompare(b.due)||a.key.localeCompare(b.key))}
@@ -224,6 +225,6 @@ function reviewAnalysis(){
 }
 function reviewSettings(){
  const pool=reviewPool(),{due,batch}=reviewOffer(),finished=pool.filter(x=>x.complete).length;
- modal('复习计划',`<div class="reviewIntro"><h3>Spaced review.</h3><p>艾宾浩斯间隔复习 · 自动安排</p></div><div class="reviewPlanStats"><span><b>${due.length}</b>到期</span><span><b>${pool.length-finished-due.length}</b>待到期</span><span><b>${finished}</b>完成周期</span></div><h3>每批学习之后</h3><div class="reviewMilestones">${REVIEW_INTERVALS.map(day=>`<span>第<b>${day}</b>天</span>`).join('')}</div><p class="subtle">当天完成四种学习活动中的至少三种，词汇即归入当天的学习批次，按以上间隔复习。手动加入的词另行分批。</p><details class="reviewRules" open><summary>昨天没学新词，今天复习什么？</summary><p>优先复习已到期或错过的词。同一学习日期的到期词一起闯关，不按数量拆分；不同日期的批次依次进行。没有到期词时，可温习一批以前学过的词。首次学习当天不提前出题。</p><p>旧词提前答对不会消耗原计划的复习次数；匹配答错或选择「还不熟」的词，完成三关后会在明天再次出现。中途退出可继续原来的进度。</p></details>${batch.length||state.review?.active?'<div class="actionbar"><button class="primary" data-act="reviewStart">进入三关挑战</button></div>':''}`,'SPACED REVIEW / YOUR PLAN');
+ modal('复习计划',`<div class="reviewIntro"><h3>Spaced review.</h3><p>艾宾浩斯间隔复习 · 自动安排</p></div><div class="reviewPlanStats"><span><b>${due.length}</b>到期</span><span><b>${pool.length-finished-due.length}</b>待到期</span><span><b>${finished}</b>完成周期</span></div><h3>每批学习之后</h3><div class="reviewMilestones">${REVIEW_INTERVALS.map(day=>`<span>第<b>${day}</b>天</span>`).join('')}</div><p class="subtle">同一天完成至少两种学习模式，并为该词点过至少一次「熟记」，才会自动加入当天的学习批次。手动加入的词另行分批。</p><details class="reviewRules" open><summary>昨天没学新词，今天复习什么？</summary><p>优先复习已到期或错过的词。同一学习日期的到期词一起闯关，不按数量拆分；不同日期的批次依次进行。没有到期词时，可温习一批以前学过的词。首次学习当天不提前出题。</p><p>旧词提前答对不会消耗原计划的复习次数；匹配答错或选择「还不熟」的词，完成三关后会在明天再次出现。中途退出可继续原来的进度。</p></details>${batch.length||state.review?.active?'<div class="actionbar"><button class="primary" data-act="reviewStart">进入三关挑战</button></div>':''}`,'SPACED REVIEW / YOUR PLAN');
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reviewStopAuto()});
